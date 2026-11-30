@@ -1,0 +1,42 @@
+{
+  "AuxFiles": [],
+  "IdOnly": false,
+  "JobInfo": {
+    "BatchName": "Batch: Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "ChunkSize": 1,
+    "Comment": "Movie Night Farm Test",
+    "ConcurrentTasks": 1,
+    "Department": "",
+    "ForceReloadPlugin": true,
+    "FrameDependencyOffsetEnd": 0,
+    "FrameDependencyOffsetStart": 0,
+    "Frames": "1001-1059x16,1001-1059x8,1001-1059x4,1001-1059x2,1001-1059x1",
+    "Group": null,
+    "InitialStatus": "Active",
+    "IsFrameDependent": false,
+    "JobDependencies": "",
+    "JobDependencyPercentage": -1,
+    "LimitConcurrentTasksToNumberOfCpus": true,
+    "MachineName": "lenovo",
+    "Name": "Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "OnJobComplete": "Nothing",
+    "Plugin": "CommandLine",
+    "Pool": null,
+    "Priority": 70,
+    "Protected": false,
+    "RequiredAssets": "",
+    "ResumeOnCompleteDependencies": true,
+    "ResumeOnDeletedDependencies": false,
+    "ResumeOnFailedDependencies": false,
+    "ScriptDependencies": "",
+    "SecondaryPool": null,
+    "Sequential": false,
+    "SuppressEvents": false,
+    "SynchronizeAllAuxiliaryFiles": false,
+    "UserName": "michael"
+  },
+  "PluginInfo": {
+    "Arguments": "--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/work/rendering/MoN_shot_rendering_v044_4-4-3.blend' --render-output '/data/share/AWSPortalRoot1/out/Test Production/Shot/SH030/Rendering/148/raw/MoN_shot_rendering_v044_4-4-3.####.exr' --render-format EXR --engine CYCLES --frame-start <STARTFRAME> --frame-end <ENDFRAME> --threads 0 --render-anim -- --cycles-print-stats",
+    "Executable": "/data/share/rez-packages/packages/blender/4.4.3/blender"
+  }
+}
