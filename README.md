@@ -888,6 +888,26 @@ nix --experimental-features "nix-command flakes" run github:michimussato/flake-p
 # -> CAP_SYS_ADMIN
 # bwrap: pivot_root: Operation not permitted
 # -> ?
+
+# Two approaches
+# 1. mount 
+#    --volume "/run/opengl-driver:/run/opengl-driver"
+#    --volume "/run/opengl-driver-32:/run/opengl-driver-32"
+#    from the host directly
+#    - [x] tested
+#      - [x] functional
+#      - [ ] not functional
+# 2. install OpenGL drivers (mesa or mesa-utils) inside the
+#    container
+#    - [x] tested
+#      - [ ] functional
+#      - [x] not functional
+#
+# Only 1.) seems to be working. This means that the 
+# OpenGL drivers need to be installed on the host directly
+# where the containers will be running.
+file /run/opengl-driver > /dev/null || echo "/run/opengl-driver not found. Install mesa/mesa-utils."
+file /run/opengl-driver-32 > /dev/null || echo "/run/opengl-driver-32 not found. Install mesa/mesa-utils."
 docker run \
     -it \
     --rm \
@@ -905,13 +925,7 @@ echo 'deb http://archive.debian.org/debian bullseye-updates main' >> /etc/apt/so
 apt -y update \
     && apt -y install \
         curl \
-        xz-utils \
-        
-        mesa-utils \
-        xvfb \
-        mesa \
-#        dbus \
-#        dbus-x11 \
+        xz-utils
 
 # curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --no-daemon \
 # -> warning: installing Nix as root is not supported by this script!
