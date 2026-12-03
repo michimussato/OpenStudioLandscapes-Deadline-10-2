@@ -836,21 +836,13 @@ Execute in shell:
 2026-12-01 00:13:15:  0: INFO: Full Command: "/bin/bash" -c "/usr/bin/env"
 ```
 
-```
-2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
-2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
-2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
-2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
-2026-12-01 00:56:53:  0: STDOUT: blender: ../external_epoxy/src/dispatch_common.c:872: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
-2026-12-01 00:56:57:  0: INFO: Process returned: 134
-```
 - Do we need a shell?
   - does not look like
-``
+
 ```
 -> it looks like we're running out of disk space!
 - `-rw-------   1 root root 4294967296 Jan 16  2026 swap.img`
-
+```
 
 Working example
 ```shell
@@ -866,23 +858,6 @@ Working example
 Testing in Docker
 
 ```shell
-# nixos/nix:latest does not have an /etc/os-release file that 
-# nix --experimental-features "nix-command flakes" run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics
-# expects to be present
-docker run --privileged -it --rm --volume "/data:/data" nixos/nix:latest
-# unset DISPLAY
-# nix-shell -p wlroots
-# nix-shell -p libsm libxext ffmpeg libglvnd libGLU
-nix --experimental-features "nix-command flakes" run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py --render-format EXR --engine CYCLES --frame-start 1001 --frame-end 1001 --threads 0 --render-anim -- --cycles-print-stats
-```
-
-```shell
-#docker run --gpus all -e DISPLAY -v "/tmp/.X11-unix:/tmp/.X11-unix" --privileged -it --rm --volume "/data:/data" docker.io/debian:bullseye-slim
-# /run/dbus/system_bus_socket
-# - https://docs.balena.io/learn/develop/runtime#dbus-communication-with-host-os
-# - https://github.com/balena-io/docs/pull/1395/changes#diff-376f4550ec3fb06b6aa4c747241f13780e126078eb30e773891bda9aa49574c0
-# - https://askubuntu.com/questions/1038160/no-run-dbus-system-bus-socket
-
 # CAPS
 # bwrap: Creating new namespace failed: Operation not permitted
 # -> CAP_SYS_ADMIN
@@ -906,8 +881,6 @@ nix --experimental-features "nix-command flakes" run github:michimussato/flake-p
 # Only 1.) seems to be working. This means that the 
 # OpenGL drivers need to be installed on the host directly
 # where the containers will be running.
-file /run/opengl-driver > /dev/null || echo "/run/opengl-driver not found. Install mesa/mesa-utils."
-file /run/opengl-driver-32 > /dev/null || echo "/run/opengl-driver-32 not found. Install mesa/mesa-utils."
 docker run \
     -it \
     --rm \
@@ -916,7 +889,6 @@ docker run \
     --volume "/run/opengl-driver-32:/run/opengl-driver-32" \
     --volume "/data:/data" \
     docker.io/debian:bullseye-slim
-    # docker.io/debian:trixie
 
 echo 'deb http://archive.debian.org/debian bullseye main' >> /etc/apt/sources.list
 echo 'deb http://archive.debian.org/debian-security bullseye-security main' >> /etc/apt/sources.list
@@ -927,8 +899,6 @@ apt -y update \
         curl \
         xz-utils
 
-# curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --no-daemon \
-# -> warning: installing Nix as root is not supported by this script!
 curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon \
     && exec $SHELL
 
@@ -942,36 +912,7 @@ nix-shell -p nix-info --run "nix-info -m"
 # I don't support your init system yet; you may want to add nix-daemon manually.
 # -> exec $SHELL
 
-
-# only "experimental-features = nix-command flakes" seems to have an effect here
-# but anyhow...
-# - https://cache.numtide.com/index.html
-# - https://nix.dev/manual/nix/2.18/command-ref/conf-file#command-line-flags
-#mkdir -p /etc/nix
 echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
-# echo "extra-substituters = https://cache.numtide.com" >> /etc/nix/nix.conf
-# echo "extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" >> /etc/nix/nix.conf
-
-
-
-# nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics --sudo
-# [...]
-# # All pre-activation assertions succeeded.
-# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate] Activating etc files...
-# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate::etc_files] Reading etc file definitions...
-# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate::etc_files] Creating /etc entries in /etc[2026-12-02T08:35:21Z INFO  system_manager_engine::activate] Restarting sysinit-reactivation.target...[2026-12-02T08:35:21Z ERROR system_manager_engine] Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
-# [2026-12-02T08:35:21Z ERROR system_manager] Engine command exited with status 1
-
-# thread 'main' (9200) panicked at crates/system-manager-engine/src/activate/tmp_files.rs:32:10:
-# Error forking process: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-# note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-# [2026-12-02T09:03:05Z ERROR system_manager] Engine command exited with status unknown
-#
-# -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/host/run/dbus/system_bus_socket" -> -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket"
-# --volume "/run/dbus/system_bus_socket:/host/run/dbus/system_bus_socket" -> --volume "/run/dbus/system_bus_socket:/run/dbus/system_bus_socket"
-# => No effect
-
-#nix --experimental-features "nix-command flakes" develop github:michimussato/flake-prod#blender-4-4-3-devshell --command fhs 
 ```
 
 Render tests:
