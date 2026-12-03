@@ -882,13 +882,16 @@ nix --experimental-features "nix-command flakes" run github:michimussato/flake-p
 # - https://docs.balena.io/learn/develop/runtime#dbus-communication-with-host-os
 # - https://github.com/balena-io/docs/pull/1395/changes#diff-376f4550ec3fb06b6aa4c747241f13780e126078eb30e773891bda9aa49574c0
 # - https://askubuntu.com/questions/1038160/no-run-dbus-system-bus-socket
+
+# CAPS
+# bwrap: Creating new namespace failed: Operation not permitted
+# -> CAP_SYS_ADMIN
+# bwrap: pivot_root: Operation not permitted
+# -> ?
 docker run \
     -it \
     --rm \
     --privileged \
-    -e "RUST_BACKTRACE=full" \
-    -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" \
-    --volume "/run/dbus/system_bus_socket:/run/dbus/system_bus_socket" \
     --volume "/run/opengl-driver:/run/opengl-driver" \
     --volume "/run/opengl-driver-32:/run/opengl-driver-32" \
     --volume "/data:/data" \
@@ -910,9 +913,12 @@ apt -y update \
 #        dbus \
 #        dbus-x11 \
 
+# curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --no-daemon \
+# -> warning: installing Nix as root is not supported by this script!
 curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon \
     && exec $SHELL
-    
+
+# Verify nix installation:
 nix-shell -p nix-info --run "nix-info -m"
 # ---- Reminders -----------------------------------------------------------------
 # [ 1 ]
@@ -934,7 +940,7 @@ echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
 
 
-nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics --sudo
+# nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics --sudo
 # [...]
 # # All pre-activation assertions succeeded.
 # [2026-12-02T08:35:21Z INFO  system_manager_engine::activate] Activating etc files...
@@ -955,10 +961,11 @@ nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/fl
 ```
 
 Render tests:
-- [x] Fail `nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
-- [x] Fail `xvfb-run nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
-- [x] Success `nix run github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
-- [ ] `nix run --impure github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
+- [x] ~~[FAIL] `nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.py`~~
+- [x] ~~[FAIL] `xvfb-run nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.py`~~
+- [x] ~~[SUCCESS] `nix run github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.py`~~
+- [x] [SUCCESS] `nix run github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/env.tmp.py`
+- [ ] [RESULT] `nix run --impure github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
 
 ```shell
 docker pull ccr.ccs.tencentyun.com/huanngzh/bpyrenderer:v1.0.0
