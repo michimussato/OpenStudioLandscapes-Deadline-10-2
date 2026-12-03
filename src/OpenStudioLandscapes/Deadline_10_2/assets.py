@@ -1655,6 +1655,36 @@ def compose_mongodb(
         "services": {
             service_name: {
                 "image": CONFIG.deadline_10_2_mongodb_docker_image,
+                # Todo
+                #   - [ ] Known Issue:
+                #         Warning: File MONGO_INITDB_ROOT_USERNAME_FILE is deprecated. Use MONGODB_INITDB_ROOT_USERNAME_FILE instead.
+                #         Warning: File MONGO_INITDB_ROOT_PASSWORD_FILE is deprecated. Use MONGODB_INITDB_ROOT_PASSWORD_FILE instead.
+                #         Traceback (most recent call last):
+                #           File "/usr/local/bin/docker-entrypoint.py", line 637, in <module>
+                #             subprocess.run(get_final_command_line_args(), check=True)
+                #           File "/usr/lib/python3.8/subprocess.py", line 516, in run
+                #             raise CalledProcessError(retcode, process.args,
+                #         subprocess.CalledProcessError: Command '['/usr/bin/mongod', '--port', '21017', '--dbpath', '/data/db', '--bind_ip_all', '--noauth', '--storageEngine', 'wiredTiger', '--tlsMode', 'disabled']' died with <Signals.SIGABRT: 6>.
+                #
+                #         Reason:
+                #         $ ls -al /data/local/.openstudiolandscapes/.landscapes/.persistent/OpenStudioLandscapes-Deadline-10-2/data/opt/Thinkbox
+                #         total 32
+                #         drwxrwxr-x  4 user            user     4096 Apr 13  2026 .
+                #         drwxrwxr-x  3 user            user     4096 Jan 15  2026 ..
+                #         drwxrwxr-x  5 systemd-network nogroup 16384 Dec  3 11:24 DeadlineDatabase10
+                #         -rw-rw-r--  1 user            user      883 Jan 28  2026 DeadlineDatabase10Restore.md
+                #         drwxr-xr-t 22 nobody          nogroup  4096 Mar 21  2026 DeadlineRepository10
+                #
+                #         $ ls -ln
+                #         total 24
+                #         drwxrwxr-x  5   101 65534 16384 Dec  3 11:24 DeadlineDatabase10
+                #         -rw-rw-r--  1  1000  1000   883 Jan 28  2026 DeadlineDatabase10Restore.md
+                #         drwxr-xr-t 22 65534 65534  4096 Mar 21  2026 DeadlineRepository10
+                #
+                #         Fix (manual for now):
+                #         pushd /data/local/.openstudiolandscapes/.landscapes/.persistent/OpenStudioLandscapes-Deadline-10-2/data/opt/Thinkbox
+                #         sudo chown -R --reference=./.. ./DeadlineDatabase10
+                #         popd
                 "user": "${HOST_UID}:${HOST_GID}",
                 "container_name": container_name,
                 "hostname": host_name,
