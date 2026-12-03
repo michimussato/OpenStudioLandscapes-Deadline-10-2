@@ -497,3 +497,499 @@ To follow up on the previous LinkedIn publications, visit:
 ***
 
 Last changed: **2026-10-25 20:34:35 UTC**
+
+Known Issues
+
+```
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           | Warning: File MONGO_INITDB_ROOT_USERNAME_FILE is deprecated. Use MONGODB_INITDB_ROOT_USERNAME_FILE instead.
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           | Warning: File MONGO_INITDB_ROOT_PASSWORD_FILE is deprecated. Use MONGODB_INITDB_ROOT_PASSWORD_FILE instead.
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           | Traceback (most recent call last):
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           |   File "/usr/local/bin/docker-entrypoint.py", line 637, in <module>
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           |     subprocess.run(get_final_command_line_args(), check=True)
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           |   File "/usr/lib/python3.8/subprocess.py", line 516, in run
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           |     raise CalledProcessError(retcode, process.args,
+mongodb-10-2.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer                           | subprocess.CalledProcessError: Command '['/usr/bin/mongod', '--port', '21017', '--dbpath', '/data/db', '--bind_ip_all', '--noauth', '--storageEngine', 'wiredTiger', '--tlsMode', 'disabled']' returned non-zero exit status 100.
+```
+
+```shell
+sudo chown -R $(id -u):$(id -g) DeadlineDatabase10
+```
+
+# Example: Submit Job to Deadline
+
+## Payload
+
+```json
+{
+  "AuxFiles": [],
+  "IdOnly": false,
+  "JobInfo": {
+    "BatchName": "Batch: Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "ChunkSize": 1,
+    "Comment": "Movie Night Farm Test",
+    "ConcurrentTasks": 1,
+    "Department": "",
+    "ForceReloadPlugin": true,
+    "FrameDependencyOffsetEnd": 0,
+    "FrameDependencyOffsetStart": 0,
+    "Frames": "1001-1059x16,1001-1059x8,1001-1059x4,1001-1059x2,1001-1059x1",
+    "Group": null,
+    "InitialStatus": "Active",
+    "IsFrameDependent": false,
+    "JobDependencies": "",
+    "JobDependencyPercentage": -1,
+    "LimitConcurrentTasksToNumberOfCpus": true,
+    "MachineName": "lenovo",
+    "Name": "Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "OnJobComplete": "Nothing",
+    "Plugin": "CommandLine",
+    "Pool": null,
+    "Priority": 70,
+    "Protected": false,
+    "RequiredAssets": "",
+    "ResumeOnCompleteDependencies": true,
+    "ResumeOnDeletedDependencies": false,
+    "ResumeOnFailedDependencies": false,
+    "ScriptDependencies": "",
+    "SecondaryPool": null,
+    "Sequential": false,
+    "SuppressEvents": false,
+    "SynchronizeAllAuxiliaryFiles": false,
+    "UserName": "michael"
+  },
+  "PluginInfo": {
+    "Arguments": "--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/work/rendering/MoN_shot_rendering_v044_4-4-3.blend' --render-output '/data/share/AWSPortalRoot1/out/Test Production/Shot/SH030/Rendering/148/raw/MoN_shot_rendering_v044_4-4-3.####.exr' --render-format EXR --engine CYCLES --frame-start <STARTFRAME> --frame-end <ENDFRAME> --threads 0 --render-anim -- --cycles-print-stats",
+    "Executable": "/data/share/rez-packages/packages/blender/4.4.3/blender"
+  }
+}
+```
+
+## Headers
+
+```json
+{
+  "Accept-Charset": "UTF-8",
+  "Content-Type": "application/json"
+}
+```
+
+## Raw Request
+
+```json
+{
+  "auth": null,
+  "cookies": null,
+  "data": "{\n  \"AuxFiles\": [],\n  \"IdOnly\": false,\n  \"JobInfo\": {\n    \"BatchName\": \"Batch: Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender\",\n    \"ChunkSize\": 1,\n    \"Comment\": \"Movie Night Farm Test\",\n    \"ConcurrentTasks\": 1,\n    \"Department\": \"\",\n    \"ForceReloadPlugin\": true,\n    \"FrameDependencyOffsetEnd\": 0,\n    \"FrameDependencyOffsetStart\": 0,\n    \"Frames\": \"1001-1059x16,1001-1059x8,1001-1059x4,1001-1059x2,1001-1059x1\",\n    \"Group\": null,\n    \"InitialStatus\": \"Active\",\n    \"IsFrameDependent\": false,\n    \"JobDependencies\": \"\",\n    \"JobDependencyPercentage\": -1,\n    \"LimitConcurrentTasksToNumberOfCpus\": true,\n    \"MachineName\": \"lenovo\",\n    \"Name\": \"Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender\",\n    \"OnJobComplete\": \"Nothing\",\n    \"Plugin\": \"CommandLine\",\n    \"Pool\": null,\n    \"Priority\": 70,\n    \"Protected\": false,\n    \"RequiredAssets\": \"\",\n    \"ResumeOnCompleteDependencies\": true,\n    \"ResumeOnDeletedDependencies\": false,\n    \"ResumeOnFailedDependencies\": false,\n    \"ScriptDependencies\": \"\",\n    \"SecondaryPool\": null,\n    \"Sequential\": false,\n    \"SuppressEvents\": false,\n    \"SynchronizeAllAuxiliaryFiles\": false,\n    \"UserName\": \"michael\"\n  },\n  \"PluginInfo\": {\n    \"Arguments\": \"--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/work/rendering/MoN_shot_rendering_v044_4-4-3.blend' --render-output '/data/share/AWSPortalRoot1/out/Test Production/Shot/SH030/Rendering/148/raw/MoN_shot_rendering_v044_4-4-3.####.exr' --render-format EXR --engine CYCLES --frame-start <STARTFRAME> --frame-end <ENDFRAME> --threads 0 --render-anim -- --cycles-print-stats\",\n    \"Executable\": \"/data/share/rez-packages/packages/blender/4.4.3/blender\"\n  }\n}",
+  "files": [],
+  "headers": {
+    "Accept-Charset": "UTF-8",
+    "Content-Type": "application/json"
+  },
+  "hooks": {
+    "response": []
+  },
+  "json": null,
+  "method": "POST",
+  "params": {},
+  "url": "http://miniboss.meemoo.lan:8899/api/jobs"
+}
+```
+
+## Response
+
+```json
+{
+  "Aux": [],
+  "Bad": [],
+  "ComFra": 0,
+  "CompletedChunks": 0,
+  "ConcurrencyToken": null,
+  "DataSize": -1,
+  "Date": "2026-11-28T15:24:28.345+00:00",
+  "DateComp": "0001-01-01T00:00:00Z",
+  "DateStart": "0001-01-01T00:00:00Z",
+  "Errs": 0,
+  "ExtraElements": null,
+  "FailedChunks": 0,
+  "IsSub": false,
+  "Mach": "lenovo",
+  "Main": false,
+  "MainEnd": 0,
+  "MainStart": 0,
+  "OutDir": [],
+  "OutFile": [],
+  "PendingChunks": 0,
+  "Plug": "CommandLine",
+  "Props": {
+    "AWSPortalAssetFileWhitelist": [],
+    "AWSPortalAssets": [],
+    "AutoTime": false,
+    "AuxSync": false,
+    "Batch": "Batch: Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "Chunk": 1,
+    "Cmmt": "Movie Night Farm Test",
+    "Conc": 1,
+    "ConcLimt": true,
+    "Dep": [],
+    "DepComp": true,
+    "DepDel": false,
+    "DepFail": false,
+    "DepFrame": false,
+    "DepFrameEnd": 0,
+    "DepFrameStart": 0,
+    "DepPer": -1.0,
+    "Dept": "",
+    "Env": {},
+    "EnvOnly": false,
+    "EventDir": "",
+    "EventOI": [],
+    "Ex0": "",
+    "Ex1": "",
+    "Ex2": "",
+    "Ex3": "",
+    "Ex4": "",
+    "Ex5": "",
+    "Ex6": "",
+    "Ex7": "",
+    "Ex8": "",
+    "Ex9": "",
+    "ExDic": {},
+    "FrameTimeout": false,
+    "Frames": "1001,1017,1033,1049,1009,1025,1041,1057,1005,1013,1021,1029,1037,1045,1053,1003,1007,1011,1015,1019,1023,1027,1031,1035,1039,1043,1047,1051,1055,1059,1002,1004,1006,1008,1010,1012,1014,1016,1018,1020,1022,1024,1026,1028,1030,1032,1034,1036,1038,1040,1042,1044,1046,1048,1050,1052,1054,1056,1058",
+    "FriStart": "-10675199.02:48:05.4775808",
+    "FriStop": "-10675199.02:48:05.4775808",
+    "Grp": "none",
+    "InitializePluginTime": 0,
+    "Int": false,
+    "IntPer": 100,
+    "JobFailErr": 0,
+    "JobFailOvr": false,
+    "Limits": [],
+    "ListedSlaves": [],
+    "MachLmt": 0,
+    "MachLmtProg": -1.0,
+    "MaxTime": 0,
+    "MinTime": 0,
+    "MonStart": "-10675199.02:48:05.4775808",
+    "MonStop": "-10675199.02:48:05.4775808",
+    "Name": "Test Production - SH030 - 0_1001-1059_0 - Rendering - MoN_shot_rendering_v044_4-4-3.blend - 148 - blender",
+    "NoBad": false,
+    "NoEvnt": false,
+    "NotEmail": [],
+    "NotNote": "",
+    "NotOvr": false,
+    "NotUser": [
+      "michael"
+    ],
+    "OnComp": 2,
+    "OptIns": {},
+    "OverAutoClean": false,
+    "OverClean": false,
+    "OverCleanDays": 0,
+    "OverCleanType": 1,
+    "OvrTaskEINames": false,
+    "PathMap": [],
+    "PlugDir": "",
+    "PlugInfo": {
+      "Arguments": "--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/work/rendering/MoN_shot_rendering_v044_4-4-3.blend' --render-output '/data/share/AWSPortalRoot1/out/Test Production/Shot/SH030/Rendering/148/raw/MoN_shot_rendering_v044_4-4-3.####.exr' --render-format EXR --engine CYCLES --frame-start <STARTFRAME> --frame-end <ENDFRAME> --threads 0 --render-anim -- --cycles-print-stats",
+      "Executable": "/data/share/rez-packages/packages/blender/4.4.3/blender"
+    },
+    "PoJobScrp": "",
+    "PoTskScrp": "",
+    "Pool": "none",
+    "PrJobScrp": "",
+    "PrTskScrp": "",
+    "Pri": 70,
+    "Protect": false,
+    "Region": "",
+    "Reload": true,
+    "RemTmT": 0,
+    "ReqAss": [],
+    "SatStart": "-10675199.02:48:05.4775808",
+    "SatStop": "-10675199.02:48:05.4775808",
+    "Schd": 0,
+    "SchdDate": "2026-11-28T15:24:28.3445303+00:00",
+    "SchdDays": 1,
+    "SchdStop": "0001-01-01T00:00:00Z",
+    "ScrDep": [],
+    "SecPool": "",
+    "Seq": false,
+    "SndEmail": false,
+    "SndPopup": false,
+    "SndWarn": true,
+    "StartTime": 0,
+    "SunStart": "-10675199.02:48:05.4775808",
+    "SunStop": "-10675199.02:48:05.4775808",
+    "TaskEx0": "",
+    "TaskEx1": "",
+    "TaskEx2": "",
+    "TaskEx3": "",
+    "TaskEx4": "",
+    "TaskEx5": "",
+    "TaskEx6": "",
+    "TaskEx7": "",
+    "TaskEx8": "",
+    "TaskEx9": "",
+    "Tasks": 59,
+    "ThuStart": "-10675199.02:48:05.4775808",
+    "ThuStop": "-10675199.02:48:05.4775808",
+    "TimeScrpt": false,
+    "Timeout": 1,
+    "TskFailErr": 0,
+    "TskFailOvr": false,
+    "TueStart": "-10675199.02:48:05.4775808",
+    "TueStop": "-10675199.02:48:05.4775808",
+    "User": "michael",
+    "WedStart": "-10675199.02:48:05.4775808",
+    "WedStop": "-10675199.02:48:05.4775808",
+    "White": false
+  },
+  "Purged": false,
+  "QueuedChunks": 0,
+  "RenderingChunks": 0,
+  "SnglTskPrg": "0 %",
+  "Stat": 1,
+  "SuspendedChunks": 0,
+  "Tile": false,
+  "TileCount": 0,
+  "TileFile": [],
+  "TileFrame": 0,
+  "TileX": 0,
+  "TileY": 0,
+  "_id": "6b0af22c1953545025e28541"
+}
+```
+
+## Curl
+
+```shell
+curl \
+    -X POST \
+    http://miniboss.meemoo.lan:8899/api/jobs \
+    -H "Content-Type: application/json" \
+    -H "Accept-Charset: UTF-8" \
+    -d @job_info.json
+```
+
+```
+PYTHONPATH="${PYTHONPATH:+:PYTHONPATH}/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core/vendor/python:/data/share/tools/AYON-deps/addons/aftereffects_0.3.7:/data/share/tools/AYON-deps/addons/applications_1.4.6:/data/share/tools/AYON-deps/addons/ayon_ocio_1.2.2:/data/share/tools/AYON-deps/addons/ayon_third_party_1.4.0:/data/share/tools/AYON-deps/addons/blender_1.1.9:/data/share/tools/AYON-deps/addons/celaction_0.2.5:/data/share/tools/AYON-deps/addons/cinema4d_0.2.0:/data/share/tools/AYON-deps/addons/clockify_0.2.2:/data/share/tools/AYON-deps/addons/core_1.9.12:/data/share/tools/AYON-deps/addons/deadline_0.7.3:/data/share/tools/AYON-deps/addons/equalizer_0.2.1:/data/share/tools/AYON-deps/addons/flame_1.4.3:/data/share/tools/AYON-deps/addons/fusion_0.4.2:/data/share/tools/AYON-deps/addons/harmony_0.5.4:/data/share/tools/AYON-deps/addons/hiero_0.6.3:/data/share/tools/AYON-deps/addons/houdini_0.10.7:/data/share/tools/AYON-deps/addons/kitsu_1.2.7:/data/share/tools/AYON-deps/addons/marvelous_designer_1.1.3:/data/share/tools/AYON-deps/addons/max_0.5.1:/data/share/tools/AYON-deps/addons/maya_0.6.12:/data/share/tools/AYON-deps/addons/mocha_1.1.0:/data/share/tools/AYON-deps/addons/motionbuilder_0.2.1:/data/share/tools/AYON-deps/addons/nuke_0.4.15:/data/share/tools/AYON-deps/addons/openrv_1.2.3:/data/share/tools/AYON-deps/addons/photoshop_0.4.7:/data/share/tools/AYON-deps/addons/premiere_0.2.3:/data/share/tools/AYON-deps/addons/resolve_0.6.3:/data/share/tools/AYON-deps/addons/silhouette_0.2.2:/data/share/tools/AYON-deps/addons/sitesync_1.3.2:/data/share/tools/AYON-deps/addons/slack_1.3.1:/data/share/tools/AYON-deps/addons/substancedesigner_0.2.1:/data/share/tools/AYON-deps/addons/substancepainter_0.3.6:/data/share/tools/AYON-deps/addons/timers_manager_0.2.0:/data/share/tools/AYON-deps/addons/traypublisher_0.4.5:/data/share/tools/AYON-deps/addons/tvpaint_0.4.3:/data/share/tools/AYON-deps/addons/unreal_0.4.0:/data/share/tools/AYON-deps/addons/zbrush_0.4.1:/data/share/tools/AYON-deps/dependency_packages/ayon_2609041250_linux-rocky9.zip/dependencies"
+PYTHONPATH="/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+set -x
+
+blender \
+    --background \
+    "${MOVIE_NIGHT_BLEND_FILE}" \
+    --python "${PY_TMP}"
+
+set +x
+```
+
+We currently use the [`CommandLine`](https://docs.thinkboxsoftware.com/products/deadline/latest/1_User%20Manual/manual/app-command-line.html) plugin 
+- Investigate [`CommandScript`](https://docs.thinkboxsoftware.com/products/deadline/latest/1_User%20Manual/manual/app-command-script.html) plugin
+- Investigate [`Python`](https://docs.thinkboxsoftware.com/products/deadline/latest/1_User%20Manual/manual/app-python.html) plugin
+
+Environment Variables:
+- [Job Environment Variables](https://docs.thinkboxsoftware.com/products/deadline/latest/1_User%20Manual/manual/environment.html#job-environment-variables)
+
+worker log:
+```
+2026-11-30 12:29:28:  0: STDOUT: warning: auto-disabling sandboxing because the prerequisite namespaces are not available and 'sandbox-fallback' is enabled; use '--no-sandbox' or specify 'sandbox = false' setting to silence this warning
+```
+
+Tests:
+```shell
+nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background --help
+nix develop github:michimussato/flake-prod#blender-4-4-3-devshell
+nix --experimental-features "nix-command flakes" run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py --render-format EXR --engine CYCLES --frame-start 1001 --frame-end 1001 --threads 0 --render-anim -- --cycles-print-stats
+```
+
+```shell
+export MOVIE_NIGHT_BLEND_FILE="/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend"
+export FRAMES="1001-1059"
+export AYON_SCREENSHOT="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaScreenshot/hero/MoN_shot_textureBadSantaScreenshot_hero.jpg"
+export AYON_DATE="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaDate/hero/MoN_shot_textureBadSantaDate_hero.png"
+export AYON_BARCODE="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaBarcode/hero/MoN_shot_textureBadSantaBarcode_hero.png"
+export AYON_POSTER="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaPoster/hero/MoN_shot_textureBadSantaPoster_hero.jpg"
+export MOVIE_NIGHT_PROJECT="BadSanta"
+export RENDER_ROOT="/data/share/projects/ayon/MovieNight/shot/work/rendering/render/BadSanta_test_2"
+
+export PYTHONPATH="/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core:/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core/vendor/python:/data/share/tools/AYON-deps/addons/aftereffects_0.3.7:/data/share/tools/AYON-deps/addons/applications_1.4.6:/data/share/tools/AYON-deps/addons/ayon_ocio_1.2.2:/data/share/tools/AYON-deps/addons/ayon_third_party_1.4.0:/data/share/tools/AYON-deps/addons/blender_1.1.9:/data/share/tools/AYON-deps/addons/celaction_0.2.5:/data/share/tools/AYON-deps/addons/cinema4d_0.2.0:/data/share/tools/AYON-deps/addons/clockify_0.2.2:/data/share/tools/AYON-deps/addons/core_1.9.12:/data/share/tools/AYON-deps/addons/deadline_0.7.3:/data/share/tools/AYON-deps/addons/equalizer_0.2.1:/data/share/tools/AYON-deps/addons/flame_1.4.3:/data/share/tools/AYON-deps/addons/fusion_0.4.2:/data/share/tools/AYON-deps/addons/harmony_0.5.4:/data/share/tools/AYON-deps/addons/hiero_0.6.3:/data/share/tools/AYON-deps/addons/houdini_0.10.7:/data/share/tools/AYON-deps/addons/kitsu_1.2.7:/data/share/tools/AYON-deps/addons/marvelous_designer_1.1.3:/data/share/tools/AYON-deps/addons/max_0.5.1:/data/share/tools/AYON-deps/addons/maya_0.6.12:/data/share/tools/AYON-deps/addons/mocha_1.1.0:/data/share/tools/AYON-deps/addons/motionbuilder_0.2.1:/data/share/tools/AYON-deps/addons/nuke_0.4.15:/data/share/tools/AYON-deps/addons/openrv_1.2.3:/data/share/tools/AYON-deps/addons/photoshop_0.4.7:/data/share/tools/AYON-deps/addons/premiere_0.2.3:/data/share/tools/AYON-deps/addons/resolve_0.6.3:/data/share/tools/AYON-deps/addons/silhouette_0.2.2:/data/share/tools/AYON-deps/addons/sitesync_1.3.2:/data/share/tools/AYON-deps/addons/slack_1.3.1:/data/share/tools/AYON-deps/addons/substancedesigner_0.2.1:/data/share/tools/AYON-deps/addons/substancepainter_0.3.6:/data/share/tools/AYON-deps/addons/timers_manager_0.2.0:/data/share/tools/AYON-deps/addons/traypublisher_0.4.5:/data/share/tools/AYON-deps/addons/tvpaint_0.4.3:/data/share/tools/AYON-deps/addons/unreal_0.4.0:/data/share/tools/AYON-deps/addons/zbrush_0.4.1:/data/share/tools/AYON-deps/dependency_packages/ayon_2609041250_linux-rocky9.zip/dependencies"
+
+# https://wiki.nixos.org/wiki/OpenGL#cite_note-1
+# hardware.graphics.enable = true;
+nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py
+
+nix develop github:michimussato/flake-prod#blender-4-4-3-devshell --command fhs
+```
+
+Execute in shell:
+- no executable (just choose shell)
+- and set arguments
+```
+2026-12-01 00:13:15:  0: INFO: Arguments: /usr/bin/env
+2026-12-01 00:13:15:  0: INFO: Execute in Shell: True
+2026-12-01 00:13:15:  0: INFO: Running as user: root
+2026-12-01 00:13:15:  0: INFO: Executable: "/bin/bash"
+2026-12-01 00:13:15:  0: INFO: Argument: -c "/usr/bin/env"
+2026-12-01 00:13:15:  0: INFO: Full Command: "/bin/bash" -c "/usr/bin/env"
+```
+
+```
+2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
+2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
+2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
+2026-12-01 00:56:53:  0: STDOUT: EGL Error (0x300C): EGL_BAD_PARAMETER: One or more argument values are invalid.
+2026-12-01 00:56:53:  0: STDOUT: blender: ../external_epoxy/src/dispatch_common.c:872: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+2026-12-01 00:56:57:  0: INFO: Process returned: 134
+```
+- Do we need a shell?
+  - does not look like
+``
+```
+-> it looks like we're running out of disk space!
+- `-rw-------   1 root root 4294967296 Jan 16  2026 swap.img`
+
+
+Working example
+```shell
+/data/share/rez-packages/packages/blender/4.4.3/blender \
+--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/work/rendering/MoN_shot_rendering_v044_4-4-3.blend' --render-output '/data/share/AWSPortalRoot1/out/Test Production/Shot/SH030/Rendering/148/raw/MoN_shot_rendering_v044_4-4-3.####.exr' --render-format EXR --engine CYCLES --frame-start 1001 --frame-end 1001 --threads 0 --render-anim -- --cycles-print-stats
+```
+Working example
+```shell
+/data/share/rez-packages/packages/blender/4.4.3/blender \
+--enable-autoexec --background '/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend' --render-output '/data/share/projects/ayon/MovieNight/shot/work/rendering/render/BadSanta_test_3/####.exr' --engine CYCLES --frame-start 1001 --frame-end 1001 --threads 0 --render-anim -- --cycles-print-stats
+```
+
+Testing in Docker
+
+```shell
+# nixos/nix:latest does not have an /etc/os-release file that 
+# nix --experimental-features "nix-command flakes" run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics
+# expects to be present
+docker run --privileged -it --rm --volume "/data:/data" nixos/nix:latest
+# unset DISPLAY
+# nix-shell -p wlroots
+# nix-shell -p libsm libxext ffmpeg libglvnd libGLU
+nix --experimental-features "nix-command flakes" run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py --render-format EXR --engine CYCLES --frame-start 1001 --frame-end 1001 --threads 0 --render-anim -- --cycles-print-stats
+```
+
+```shell
+#docker run --gpus all -e DISPLAY -v "/tmp/.X11-unix:/tmp/.X11-unix" --privileged -it --rm --volume "/data:/data" docker.io/debian:bullseye-slim
+# /run/dbus/system_bus_socket
+# - https://docs.balena.io/learn/develop/runtime#dbus-communication-with-host-os
+# - https://github.com/balena-io/docs/pull/1395/changes#diff-376f4550ec3fb06b6aa4c747241f13780e126078eb30e773891bda9aa49574c0
+# - https://askubuntu.com/questions/1038160/no-run-dbus-system-bus-socket
+docker run \
+    -it \
+    --rm \
+    --privileged \
+    -e "RUST_BACKTRACE=full" \
+    -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" \
+    --volume "/run/dbus/system_bus_socket:/run/dbus/system_bus_socket" \
+    --volume "/run/opengl-driver:/run/opengl-driver" \
+    --volume "/run/opengl-driver-32:/run/opengl-driver-32" \
+    --volume "/data:/data" \
+    docker.io/debian:bullseye-slim
+    # docker.io/debian:trixie
+
+echo 'deb http://archive.debian.org/debian bullseye main' >> /etc/apt/sources.list
+echo 'deb http://archive.debian.org/debian-security bullseye-security main' >> /etc/apt/sources.list
+echo 'deb http://archive.debian.org/debian bullseye-updates main' >> /etc/apt/sources.list
+
+apt -y update \
+    && apt -y install \
+        curl \
+        xz-utils \
+        
+        mesa-utils \
+        xvfb \
+        mesa \
+#        dbus \
+#        dbus-x11 \
+
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon \
+    && exec $SHELL
+    
+nix-shell -p nix-info --run "nix-info -m"
+# ---- Reminders -----------------------------------------------------------------
+# [ 1 ]
+# Nix won't work in active shell sessions until you restart them.
+# 
+# [ 2 ]
+# I don't support your init system yet; you may want to add nix-daemon manually.
+# -> exec $SHELL
+
+
+# only "experimental-features = nix-command flakes" seems to have an effect here
+# but anyhow...
+# - https://cache.numtide.com/index.html
+# - https://nix.dev/manual/nix/2.18/command-ref/conf-file#command-line-flags
+#mkdir -p /etc/nix
+echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
+# echo "extra-substituters = https://cache.numtide.com" >> /etc/nix/nix.conf
+# echo "extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" >> /etc/nix/nix.conf
+
+
+
+nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics --sudo
+# [...]
+# # All pre-activation assertions succeeded.
+# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate] Activating etc files...
+# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate::etc_files] Reading etc file definitions...
+# [2026-12-02T08:35:21Z INFO  system_manager_engine::activate::etc_files] Creating /etc entries in /etc[2026-12-02T08:35:21Z INFO  system_manager_engine::activate] Restarting sysinit-reactivation.target...[2026-12-02T08:35:21Z ERROR system_manager_engine] Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+# [2026-12-02T08:35:21Z ERROR system_manager] Engine command exited with status 1
+
+# thread 'main' (9200) panicked at crates/system-manager-engine/src/activate/tmp_files.rs:32:10:
+# Error forking process: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+# note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+# [2026-12-02T09:03:05Z ERROR system_manager] Engine command exited with status unknown
+#
+# -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/host/run/dbus/system_bus_socket" -> -e "DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket"
+# --volume "/run/dbus/system_bus_socket:/host/run/dbus/system_bus_socket" -> --volume "/run/dbus/system_bus_socket:/run/dbus/system_bus_socket"
+# => No effect
+
+#nix --experimental-features "nix-command flakes" develop github:michimussato/flake-prod#blender-4-4-3-devshell --command fhs 
+```
+
+Render tests:
+- [x] Fail `nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
+- [x] Fail `xvfb-run nix run github:michimussato/flake-prod#blender-4-4-3-app -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
+- [x] Success `nix run github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
+- [ ] `nix run --impure github:michimussato/flake-prod#blender-4-4-3-app-xvfb -- --background "/data/share/projects/ayon/MovieNight/shot/publish/workfile/workfileRendering/hero/MoN_shot_workfileRendering_hero.blend" --python /data/share/projects/ayon/MovieNight/tmp.3h1RmVXC0Z.py`
+
+```shell
+docker pull ccr.ccs.tencentyun.com/huanngzh/bpyrenderer:v1.0.0
+```
+
+
+Ubuntu 24 VM
+
+```shell
+sudo apt -y install curl
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon \
+    && exec $SHELL
+
+# Needed in /etc/nix/nix.conf?
+# experimental-features = nix-command flakes
+# build-users-group = nixbld
+# 
+# -> trusted-users = @users
+
+nix run 'github:numtide/system-manager' -- switch --flake github:michimussato/flake-prod?dir=nix-system-graphics --sudo
+
+nix shell 'nixpkgs#mesa-demos' --command glxgears
+```
+
+Ubuntu Server
+
+```shell
+# without nix-system-graphics
+nix shell 'nixpkgs#mesa-demos' 'nixpkgs#xvfb-run' --command xvfb-run glxgears
+# errors with rgb
+
+# which nix-system-graphis
+# prints fps stats
+```
