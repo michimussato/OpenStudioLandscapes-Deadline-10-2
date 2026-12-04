@@ -760,15 +760,68 @@ sudo chown -R $(id -u):$(id -g) DeadlineDatabase10
 }
 ```
 
+> [!IMPORTANT]
+>
+> In Deadline’s Command Line plugin, enter environment variables 
+> in the job’s Environment settings; they are applied to the 
+> rendering process, not parsed from the Arguments field as 
+> environment assignments. Arguments are passed to the executable, 
+> and shell-style variable expansion works only when 
+> Execute In Shell is enabled and the selected shell supports it.
+>
+> - [ ] Tested and verified
+> 
+> Command Plugin options:
+> - [Submission Options](https://docs.thinkboxsoftware.com/products/deadline/10.2/1_User%20Manual/manual/app-command-line.html#submission-options)
+> - How can we set the Shell to be used?
+>   > Can I use my preferred SHELL on Linux / OS X?
+>   > > Yes, either declare the absolute path to the shell in the command list such as: /bin/sh args or ensure the environment variable $SHELL is set correctly at execution time.
+
+
 ## Curl
 
 ```shell
+# cd /home/michael/git/backup_copy/repos/OpenStudioLandscapes/.features/OpenStudioLandscapes-Deadline-10-2
+
+# exe: /bin/bash; empty if SHELL is set?
+# args: /root/.nix-profile/bin/nix run...
+
+# ExecuteInShell has no effect yet
+# -> attr is called ShellExecute
+
+# We should be able to access env var values through the args list
+# only _*IF*_ ShellExecute is true
+
 curl \
     -X POST \
     http://miniboss.meemoo.lan:8899/api/jobs \
     -H "Content-Type: application/json" \
     -H "Accept-Charset: UTF-8" \
-    -d @job_info.json
+    -d @job_info.json | jq
+```
+
+Worker disks are running full
+- `/root/.nix-profile/bin/nix --option build-dir /data/local/nix-build-dir`
+  - `2026-12-03 15:20:14:  0: STDOUT: error: Path "/data" is world-writable or a symlink. That's not allowed for security.`
+- Disable Flamenco-Worker and OpenCue-Worker:
+  - ```
+    $ df -h /
+    Filesystem      Size  Used Avail Use% Mounted on
+    /dev/mmcblk0p2   29G   27G  319M  99% /
+    ```
+
+Helpful commands:
+
+```shell
+curl \
+    -X GET \
+    http://miniboss.meemoo.lan:8899/api/jobs | jq
+```
+
+```shell
+curl \
+    -X GET \
+    http://miniboss.meemoo.lan:8899/api/jobs?JobID=6b1176dd9578aa36e024e4ec | jq
 ```
 
 ```
@@ -813,7 +866,7 @@ export AYON_DATE="/data/share/projects/ayon/MovieNight/shot/publish/texture/text
 export AYON_BARCODE="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaBarcode/hero/MoN_shot_textureBadSantaBarcode_hero.png"
 export AYON_POSTER="/data/share/projects/ayon/MovieNight/shot/publish/texture/textureBadSantaPoster/hero/MoN_shot_textureBadSantaPoster_hero.jpg"
 export MOVIE_NIGHT_PROJECT="BadSanta"
-export RENDER_ROOT="/data/share/projects/ayon/MovieNight/shot/work/rendering/render/BadSanta_test_2"
+export RENDER_ROOT="/data/share/projects/ayon/MovieNight/shot/work/rendering/render/BadSanta_test_17"
 
 export PYTHONPATH="/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core:/data/share/tools/AYON-deps/addons/core_1.9.12/ayon_core/vendor/python:/data/share/tools/AYON-deps/addons/aftereffects_0.3.7:/data/share/tools/AYON-deps/addons/applications_1.4.6:/data/share/tools/AYON-deps/addons/ayon_ocio_1.2.2:/data/share/tools/AYON-deps/addons/ayon_third_party_1.4.0:/data/share/tools/AYON-deps/addons/blender_1.1.9:/data/share/tools/AYON-deps/addons/celaction_0.2.5:/data/share/tools/AYON-deps/addons/cinema4d_0.2.0:/data/share/tools/AYON-deps/addons/clockify_0.2.2:/data/share/tools/AYON-deps/addons/core_1.9.12:/data/share/tools/AYON-deps/addons/deadline_0.7.3:/data/share/tools/AYON-deps/addons/equalizer_0.2.1:/data/share/tools/AYON-deps/addons/flame_1.4.3:/data/share/tools/AYON-deps/addons/fusion_0.4.2:/data/share/tools/AYON-deps/addons/harmony_0.5.4:/data/share/tools/AYON-deps/addons/hiero_0.6.3:/data/share/tools/AYON-deps/addons/houdini_0.10.7:/data/share/tools/AYON-deps/addons/kitsu_1.2.7:/data/share/tools/AYON-deps/addons/marvelous_designer_1.1.3:/data/share/tools/AYON-deps/addons/max_0.5.1:/data/share/tools/AYON-deps/addons/maya_0.6.12:/data/share/tools/AYON-deps/addons/mocha_1.1.0:/data/share/tools/AYON-deps/addons/motionbuilder_0.2.1:/data/share/tools/AYON-deps/addons/nuke_0.4.15:/data/share/tools/AYON-deps/addons/openrv_1.2.3:/data/share/tools/AYON-deps/addons/photoshop_0.4.7:/data/share/tools/AYON-deps/addons/premiere_0.2.3:/data/share/tools/AYON-deps/addons/resolve_0.6.3:/data/share/tools/AYON-deps/addons/silhouette_0.2.2:/data/share/tools/AYON-deps/addons/sitesync_1.3.2:/data/share/tools/AYON-deps/addons/slack_1.3.1:/data/share/tools/AYON-deps/addons/substancedesigner_0.2.1:/data/share/tools/AYON-deps/addons/substancepainter_0.3.6:/data/share/tools/AYON-deps/addons/timers_manager_0.2.0:/data/share/tools/AYON-deps/addons/traypublisher_0.4.5:/data/share/tools/AYON-deps/addons/tvpaint_0.4.3:/data/share/tools/AYON-deps/addons/unreal_0.4.0:/data/share/tools/AYON-deps/addons/zbrush_0.4.1:/data/share/tools/AYON-deps/dependency_packages/ayon_2609041250_linux-rocky9.zip/dependencies"
 
@@ -857,6 +910,43 @@ Working example
 
 Testing in Docker
 
+Test-Hack:
+- [x] tested on `lenovo` with `docker run`
+  - [x] functional
+- [x] tested on `minion05` with `worker-enable` getting job from farm
+  - [x] functional
+```shell
+# $ hostname -f
+# lenovo
+# $ nix-shell -p nix-info --run "nix-info -m"
+#  - system: `"x86_64-linux"`
+#  - host os: `Linux 7.3.4, NixOS, 26.05 (Yarara), 26.05.20261116.f684076`
+#  - multi-user?: `yes`
+#  - sandbox: `yes`
+#  - version: `nix-env (Nix) 2.34.9`
+#  - nixpkgs: `/nix/store/7a1qazqnjxksfsambziwvyjpycngmyw6-source`
+# $ stat /run/opengl-driver
+#   File: /run/opengl-driver -> /nix/store/8g729zv483fqk9na44yanaq2p1cq1f7n-graphics-drivers
+# $ stat /run/opengl-driver-32
+#   File: /run/opengl-driver-32 -> /nix/store/m2hxrqjlvfgxm1hwai2z14piwgcx14ib-graphics-drivers-32bit
+
+NIX_GRAHICS_DRIVERS="/data/local/.openstudiolandscapes/.landscapes/.persistent/nix-graphics-drivers"
+sudo mkdir -p "${NIX_GRAHICS_DRIVERS}"
+
+sudo cp --archive --recursive --dereference $(realpath -P /run/opengl-driver) "${NIX_GRAHICS_DRIVERS}/"
+ln -sfn ./$(basename $(realpath -P /run/opengl-driver)) "${NIX_GRAHICS_DRIVERS}/opengl-driver"
+
+sudo cp --archive --recursive --dereference $(realpath -P /run/opengl-driver-32) "${NIX_GRAHICS_DRIVERS}/"
+ln -sfn ./$(basename $(realpath -P /run/opengl-driver-32)) "${NIX_GRAHICS_DRIVERS}/opengl-driver-32"
+
+OPENGL_DRIVER="$(realpath -P ${NIX_GRAHICS_DRIVERS}/opengl-driver)"
+OPENGL_DRIVER_32="$(realpath -P ${NIX_GRAHICS_DRIVERS}/opengl-driver-32)"
+
+echo "${OPENGL_DRIVER}"
+echo "${OPENGL_DRIVER_32}"
+```
+- follow symlinks: `sudo cp --archive --recursive --dereference /run/opengl-drivers ~/.temp/run/`
+
 ```shell
 # CAPS
 # bwrap: Creating new namespace failed: Operation not permitted
@@ -885,8 +975,8 @@ docker run \
     -it \
     --rm \
     --privileged \
-    --volume "/run/opengl-driver:/run/opengl-driver" \
-    --volume "/run/opengl-driver-32:/run/opengl-driver-32" \
+    --volume "${OPENGL_DRIVER}:/run/opengl-driver:ro" \
+    --volume "${OPENGL_DRIVER_32}:/run/opengl-driver-32:ro" \
     --volume "/data:/data" \
     docker.io/debian:bullseye-slim
 
