@@ -48,7 +48,6 @@
     "EnvironmentKeyValue9": "SHELL=/bin/bash",
     "EnvironmentKeyValue10": "MOVIE_NIGHT_PY_SCRIPT=/data/share/projects/ayon/MovieNight/env.tmp.py",
     "EnvironmentKeyValue11": "FLAKE_PROD_APP=github:michimussato/flake-prod#blender-4-4-3-app-xvfb",
-    "EnvironmentKeyValue12": "FRAMES=1001-1059"
   },
   "PluginInfo": {
     "Executable": "",
