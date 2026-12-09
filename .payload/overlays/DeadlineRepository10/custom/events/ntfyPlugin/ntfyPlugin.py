@@ -52,6 +52,7 @@ class NtfyEventListener(DeadlineEventListener):
         self.OnJobSubmittedCallback += self.OnJobSubmitted
         self.OnJobFinishedCallback += self.OnJobFinished
 
+        self.OnJobStartedCallback += self.OnJobStarted
         self.OnJobFailedCallback += self.OnJobFailed
 
     def Cleanup(self):
@@ -440,9 +441,6 @@ class NtfyEventListener(DeadlineEventListener):
             **auth,
         }
 
-        pass
-        pass
-
         result = requests.request(
             method="POST",
             url=ntfy_url,
@@ -450,7 +448,93 @@ class NtfyEventListener(DeadlineEventListener):
             data=payload,
         )
 
-        # self.LogInfo(result.json())
+    def OnJobStarted(self, job):
+        # TODO: Connect to pipeline site to notify it that the job for a particular
+        # shot or task is complete.
+        # print(job)
+        # self.LogInfo(job)
+        self.LogInfo(f"OnJobStarted")
+        self.LogInfo("Dir Job = {dir_job}".format(dir_job=dir(job)))
+
+        job_id = job.ID
+        self.LogInfo(
+            "Job ID = {job_id}".format(
+                job_id=job_id,
+            )
+        )
+
+        require_auth = self.GetBooleanConfigEntry("RequireAuth")
+        self.LogInfo(f"ntfy auth required: {require_auth}".format(require_auth=require_auth))
+
+        ntfy_url = self.GetConfigEntry("ntfyURL")
+        self.LogInfo(f"ntfy URL: {ntfy_url}".format(ntfy_url=ntfy_url))
+
+        ntfy_topic = self.GetConfigEntry("ntfyTopic")
+        self.LogInfo(f"ntfy Topic: {ntfy_topic}".format(ntfy_topic=ntfy_topic))
+
+        ntfy_username = self.GetConfigEntry("ntfyUserName")
+        self.LogInfo(f"ntfy username: {ntfy_username}".format(ntfy_username=ntfy_username))
+
+        ntfy_password = self.GetConfigEntry("ntfyPassword")
+        self.LogInfo(f"ntfy password: {ntfy_password}".format(ntfy_password=ntfy_password))
+
+        auth = {}
+        if require_auth:
+            auth = {
+                "Authorization": get_base64_auth_str(
+                    username=ntfy_username,
+                    password=ntfy_password,
+                    prefix="Basic",
+                ),
+            }
+
+        job_details_url = "http://deadline-rcs-runner-10-2.meemoo.lan:8899/api/jobs?JobID={job_id}".format(job_id=job_id)
+
+        # To generate the Authorization header, use standard base64 to encode the colon-separated <username>:<password> and prepend the word Basic, i.e. Authorization: Basic base64(<username>:<password>).
+        # Will Pangolin be able to deal with that?
+        # -> "Basic Header Auth" for ntfy
+        payload = json.dumps(
+            {
+                "topic": ntfy_topic,
+                "title": "Deadline Job Started.",
+                "message": textwrap.dedent(
+                    """\
+                    **Job Started**
+                    Batch: {batch}
+                    Job Name: {job_name}
+                    Job ID: `{job_id}`
+                    """.format(
+                        batch=job.BatchName or "-",
+                        job_id=job.ID or "-",
+                        job_name=job.Name or "-",
+                    )
+                ),
+                "tags": [
+                    "white_check_mark",
+                ],
+                "priority": 2,
+                "actions": [
+                    {
+                        "action": "view",
+                        "label": "Job Details",
+                        "url": job_details_url,
+                    },
+                ]
+            }
+        )
+
+        headers = {
+            "Content-Type": "application/json",
+            "Markdown": "yes",
+            **auth,
+        }
+
+        result = requests.request(
+            method="POST",
+            url=ntfy_url,
+            headers=headers,
+            data=payload,
+        )
 
     def OnJobFailed(self, job):
         """
