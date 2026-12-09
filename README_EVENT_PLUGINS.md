@@ -128,6 +128,7 @@ these intervals are roughly 5 minutes.
 
 On a worker:
 ```
-2026-12-09T12:25:10.141037041Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized 
-2026-12-09T12:30:10.249830516Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized 
+2026-12-09T12:25:10.141037041Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized
+2026-12-09T12:30:10.249830516Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized
+2026-12-09T12:35:10.330529372Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized
 ```
