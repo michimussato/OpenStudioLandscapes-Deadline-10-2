@@ -512,7 +512,7 @@ class NtfyEventListener(DeadlineEventListener):
                 "tags": [
                     "white_check_mark",
                 ],
-                "priority": 2,
+                "priority": 3,
                 "actions": [
                     {
                         "action": "view",
