@@ -1,8 +1,12 @@
-
+<!-- TOC -->
+* [Deadline Event Plugins](#deadline-event-plugins)
+<!-- TOC -->
 
 ---
 
 # Deadline Event Plugins
+
+Status: `WIP`
 
 > [!TIP]
 > 
@@ -40,9 +44,6 @@ The structure of an event plugin is
 
 Accessing and configuring Event Plugins in Deadline Monitor:
 - `Tools` -> `Configure Events...`
-
-
-
 
 ---
 
@@ -122,4 +123,11 @@ SyntaxError : ('invalid syntax', ('<fstring>', 1, 9, '(job_id = )')) (Deadline.E
 If there are no events coming from the workers: it
 takes some time for all plugins to propagate to the full
 infrastructure. Deadline will deploy copies of plugins
-to all connected workers on a regular basis
+to all connected workers in intervals. It seems like
+these intervals are roughly 5 minutes.
+
+On a worker:
+```
+2026-12-09T12:25:10.141037041Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized 
+2026-12-09T12:30:10.249830516Z Detected modifications to event plugin ntfyPlugin in the Repository, it will now be re-initialized 
+```

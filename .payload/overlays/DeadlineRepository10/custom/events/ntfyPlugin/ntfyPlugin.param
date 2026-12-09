@@ -2,7 +2,7 @@
 Type=Enum
 Items=Global Enabled;Opt-In;Disabled
 Label=State
-Default=Disabled
+Default=Global Enabled
 Description=How this event plug-in should respond to events. If Global, all jobs and Workers will trigger the events for this plugin. If Opt-In, jobs and Workers can choose to trigger the events for this plugin. If Disabled, no events are triggered for this plugin.
 
 [RequireAuth]
@@ -11,29 +11,29 @@ Category=Configuration
 CategoryOrder=1
 Index=0
 Label=Require Authentication
-Default=false
+Default=true
 Description=Enable Authentication.
 
 [ntfyURL]
 Type=string
 Label=ntfy.sh URL
-Default=https://ntfy.[mydomain.com]
+Default=https://ntfy.meemoo.ch
 Description=The URL for our ntfy server.
 
 [ntfyTopic]
 Type=string
 Label=ntfy.sh Topic
-Default=Deadline Notifications
+Default=deadline
 Description=The ntfy Topic to send notifications to.
 
 [ntfyUserName]
 Type=string
 Label=ntfy.sh User Name
-Default=
+Default=michael
 Description=The user name for our ntfy.sh website.
 
 [ntfyPassword]
-Type=password
+Type=string
 Label=ntfy.sh Password
-Default=
+Default=st.gallen
 Description=The password for our ntfy.sh website.
