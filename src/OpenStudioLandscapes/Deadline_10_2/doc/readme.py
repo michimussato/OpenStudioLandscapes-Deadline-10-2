@@ -271,13 +271,13 @@ def readme_feature(
 
     doc.add_code(
         textwrap.dedent("""\
-            # $ /opt/Thinkbox/Deadline10/bin/deadlinemonitor
+            # $ /opt/Thinkbox/Deadline10/bin/deadlinemonitor.exe
             qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
             This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
             Available platform plugins are: linuxfb, minimal, offscreen, vnc, webgl, xcb.
 
-            Aborted                    (core dumped) /opt/Thinkbox/Deadline10/bin/deadlinemonitor\
+            Aborted                    (core dumped) /opt/Thinkbox/Deadline10/bin/deadlinemonitor.exe\
 """),
         lang="generic",
     )

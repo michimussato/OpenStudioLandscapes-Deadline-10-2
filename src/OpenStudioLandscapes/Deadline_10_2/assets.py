@@ -1750,7 +1750,7 @@ def deadline_command_compose_rcs_runner(
     """ """
 
     deadline_command = [
-        "/opt/Thinkbox/Deadline10/bin/deadlinercs",
+        "/opt/Thinkbox/Deadline10/bin/deadlinercs.exe",
     ]
 
     yield Output(deadline_command)
@@ -1962,7 +1962,7 @@ def deadline_command_compose_pulse_runner(
 ) -> Generator[Output[List[str]] | AssetMaterialization, None, None]:
 
     deadline_command = [
-        "/opt/Thinkbox/Deadline10/bin/deadlinepulse",
+        "/opt/Thinkbox/Deadline10/bin/deadlinepulse.exe",
         "-nogui",
         "-nosplash",
     ]
@@ -2195,7 +2195,7 @@ def deadline_command_compose_worker_runner(
 ) -> Generator[Output[List[str]] | AssetMaterialization, None, None]:
 
     deadline_command = [
-        "/opt/Thinkbox/Deadline10/bin/deadlineworker",
+        "/opt/Thinkbox/Deadline10/bin/deadlineworker.exe",
         "-nogui",
         "-nosplash",
     ]
@@ -2361,7 +2361,7 @@ def deadline_command_compose_webservice_runner(
     """ """
 
     deadline_command = [
-        "/opt/Thinkbox/Deadline10/bin/deadlinewebservice",
+        "/opt/Thinkbox/Deadline10/bin/deadlinewebservice.exe",
     ]
 
     yield Output(deadline_command)
