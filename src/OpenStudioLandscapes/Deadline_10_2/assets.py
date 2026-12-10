@@ -1493,7 +1493,54 @@ def compose_mongodb(
     volumes_dict = {"volumes": []}
 
     mongo_db_dir_host = CONFIG.deadline_10_2_database_install_destination_expanded
-    mongo_db_dir_host.mkdir(parents=True, exist_ok=True)
+    mongo_db_dir_host.mkdir(
+        parents=True,
+        exist_ok=True,
+        mode=0o777,
+    )
+
+    # {"t":{"$date":"2026-11-29T18:11:16.347+00:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}
+    # {"t":{"$date":"2026-11-29T18:11:16.349+00:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set tcpFastOpenServer, tcpFastOpenClient, and tcpFastOpenQueueSize."}
+    # {"t":{"$date":"2026-11-29T18:11:16.349+00:00"},"s":"I",  "c":"STORAGE",  "id":4615611, "ctx":"initandlisten","msg":"MongoDB starting","attr":{"pid":7,"port":21017,"dbPath":"/data/db","architecture":"64-bit","host":"mongodb-10-2.openstudiolandscapes.lan"}}
+    # {"t":{"$date":"2026-11-29T18:11:16.349+00:00"},"s":"I",  "c":"CONTROL",  "id":23403,   "ctx":"initandlisten","msg":"Build Info","attr":{"buildInfo":{"version":"4.4.29","gitVersion":"f4dda329a99811c707eb06d05ad023599f9be263","openSSLVersion":"OpenSSL 1.1.1f  31 Mar 2020","modules":[],"allocator":"tcmalloc","environment":{"distmod":"ubuntu2004","distarch":"x86_64","target_arch":"x86_64"}}}}
+    # {"t":{"$date":"2026-11-29T18:11:16.349+00:00"},"s":"I",  "c":"CONTROL",  "id":51765,   "ctx":"initandlisten","msg":"Operating System","attr":{"os":{"name":"Ubuntu","version":"20.04"}}}
+    # {"t":{"$date":"2026-11-29T18:11:16.349+00:00"},"s":"I",  "c":"CONTROL",  "id":21951,   "ctx":"initandlisten","msg":"Options set by command line","attr":{"options":{"net":{"bindIp":"*","port":21017,"tls":{"mode":"disabled"}},"security":{"authorization":"disabled"},"storage":{"dbPath":"/data/db","engine":"wiredTiger"}}}}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"E",  "c":"STORAGE",  "id":20557,   "ctx":"initandlisten","msg":"DBException in initAndListen, terminating","attr":{"error":"IllegalOperation: Attempted to create a lock file on a read-only directory: /data/db"}}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"REPL",     "id":4784900, "ctx":"initandlisten","msg":"Stepping down the ReplicationCoordinator for shutdown","attr":{"waitTimeMillis":10000}}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"COMMAND",  "id":4784901, "ctx":"initandlisten","msg":"Shutting down the MirrorMaestro"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"SHARDING", "id":4784902, "ctx":"initandlisten","msg":"Shutting down the WaitForMajorityService"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"NETWORK",  "id":20562,   "ctx":"initandlisten","msg":"Shutdown: going to close listening sockets"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"NETWORK",  "id":4784905, "ctx":"initandlisten","msg":"Shutting down the global connection pool"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"STORAGE",  "id":4784906, "ctx":"initandlisten","msg":"Shutting down the FlowControlTicketholder"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"-",        "id":20520,   "ctx":"initandlisten","msg":"Stopping further Flow Control ticket acquisitions."}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"NETWORK",  "id":4784918, "ctx":"initandlisten","msg":"Shutting down the ReplicaSetMonitor"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"SHARDING", "id":4784921, "ctx":"initandlisten","msg":"Shutting down the MigrationUtilExecutor"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"STORAGE",  "id":4784929, "ctx":"initandlisten","msg":"Acquiring the global lock for shutdown"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"-",        "id":4784931, "ctx":"initandlisten","msg":"Dropping the scope cache for shutdown"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"FTDC",     "id":4784926, "ctx":"initandlisten","msg":"Shutting down full-time data capture"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"CONTROL",  "id":20565,   "ctx":"initandlisten","msg":"Now exiting"}
+    # {"t":{"$date":"2026-11-29T18:11:16.350+00:00"},"s":"I",  "c":"CONTROL",  "id":23138,   "ctx":"initandlisten","msg":"Shutting down","attr":{"exitCode":100}}
+    # Warning: File MONGO_INITDB_ROOT_USERNAME_FILE is deprecated. Use MONGODB_INITDB_ROOT_USERNAME_FILE instead.
+    # Warning: File MONGO_INITDB_ROOT_PASSWORD_FILE is deprecated. Use MONGODB_INITDB_ROOT_PASSWORD_FILE instead.
+    # Traceback (most recent call last):
+    #   File "/usr/local/bin/docker-entrypoint.py", line 637, in <module>
+    #     subprocess.run(get_final_command_line_args(), check=True)
+    #   File "/usr/lib/python3.8/subprocess.py", line 516, in run
+    #     raise CalledProcessError(retcode, process.args,
+    # subprocess.CalledProcessError: Command '['/usr/bin/mongod', '--port', '21017', '--dbpath', '/data/db', '--bind_ip_all', '--noauth', '--storageEngine', 'wiredTiger', '--tlsMode', 'disabled']' returned non-zero exit status 100.
+
+    # without mode=0o777
+    # $ stat /home/michael/git/backup_copy/repos/OpenStudioLandscapes/devenv_test/landscapes/.landscap
+    # es/2026-11-29_18-16-26__forested-invented-skillful-akubra/OpenStudioLandscapes-Deadline-10-2/data/opt/Thinkbox/DeadlineDatabase10
+    #   File: /home/michael/git/backup_copy/repos/OpenStudioLandscapes/devenv_test/landscapes/.landscapes/2026-11-29_18-16-26__forested-invented-skillful-akubra/O
+    # penStudioLandscapes-Deadline-10-2/data/opt/Thinkbox/DeadlineDatabase10
+    #   Size: 4096            Blocks: 8          IO Block: 4096   directory
+    # Device: 259,2   Inode: 13526361    Links: 2
+    # Access: (0755/drwxr-xr-x)  Uid: ( 1001/ michael)   Gid: (  100/   users)
+    # Access: 2026-11-29 18:44:00.437997525 +0100
+    # Modify: 2026-11-29 18:17:41.775461444 +0100
+    # Change: 2026-11-29 18:17:41.775461444 +0100
+    #  Birth: 2026-11-29 18:17:41.775461444 +0100
 
     stdout_stderr = {
         "stdout": MetadataValue.md(f"```shell\nNone\n```"),
@@ -1608,11 +1655,43 @@ def compose_mongodb(
         "services": {
             service_name: {
                 "image": CONFIG.deadline_10_2_mongodb_docker_image,
+                # Todo
+                #   - [ ] Known Issue:
+                #         Warning: File MONGO_INITDB_ROOT_USERNAME_FILE is deprecated. Use MONGODB_INITDB_ROOT_USERNAME_FILE instead.
+                #         Warning: File MONGO_INITDB_ROOT_PASSWORD_FILE is deprecated. Use MONGODB_INITDB_ROOT_PASSWORD_FILE instead.
+                #         Traceback (most recent call last):
+                #           File "/usr/local/bin/docker-entrypoint.py", line 637, in <module>
+                #             subprocess.run(get_final_command_line_args(), check=True)
+                #           File "/usr/lib/python3.8/subprocess.py", line 516, in run
+                #             raise CalledProcessError(retcode, process.args,
+                #         subprocess.CalledProcessError: Command '['/usr/bin/mongod', '--port', '21017', '--dbpath', '/data/db', '--bind_ip_all', '--noauth', '--storageEngine', 'wiredTiger', '--tlsMode', 'disabled']' died with <Signals.SIGABRT: 6>.
+                #
+                #         Reason:
+                #         $ ls -al /data/local/.openstudiolandscapes/.landscapes/.persistent/OpenStudioLandscapes-Deadline-10-2/data/opt/Thinkbox
+                #         total 32
+                #         drwxrwxr-x  4 user            user     4096 Apr 13  2026 .
+                #         drwxrwxr-x  3 user            user     4096 Jan 15  2026 ..
+                #         drwxrwxr-x  5 systemd-network nogroup 16384 Dec  3 11:24 DeadlineDatabase10
+                #         -rw-rw-r--  1 user            user      883 Jan 28  2026 DeadlineDatabase10Restore.md
+                #         drwxr-xr-t 22 nobody          nogroup  4096 Mar 21  2026 DeadlineRepository10
+                #
+                #         $ ls -ln
+                #         total 24
+                #         drwxrwxr-x  5   101 65534 16384 Dec  3 11:24 DeadlineDatabase10
+                #         -rw-rw-r--  1  1000  1000   883 Jan 28  2026 DeadlineDatabase10Restore.md
+                #         drwxr-xr-t 22 65534 65534  4096 Mar 21  2026 DeadlineRepository10
+                #
+                #         Fix (manual for now):
+                #         pushd /data/local/.openstudiolandscapes/.landscapes/.persistent/OpenStudioLandscapes-Deadline-10-2/data/opt/Thinkbox
+                #         sudo chown -R --reference=./.. ./DeadlineDatabase10
+                #         popd
+                "user": "${HOST_UID}:${HOST_GID}",
                 "container_name": container_name,
                 "hostname": host_name,
                 "domainname": config_engine.openstudiolandscapes__domain_lan,
                 "restart": DockerComposePolicies.RESTART_POLICY.ALWAYS.value,
                 "command": [
+                    # /usr/bin/mongod --port 21017 --dbpath /data/db --bind_ip_all --noauth --storageEngine wiredTiger --tlsMode disabled
                     "--port",
                     str(CONFIG.deadline_10_2_MONGO_DB_PORT_CONTAINER),
                     "--dbpath",
@@ -1624,6 +1703,7 @@ def compose_mongodb(
                     "--tlsMode",
                     "disabled",
                 ],
+                # https://devgex.com/en/article/00035636
                 "environment": {
                     "TZ": config_engine.tz,
                     **config_engine.global_environment_variables,
@@ -1631,6 +1711,14 @@ def compose_mongodb(
                 },
                 **copy.deepcopy(network_dict),
                 **copy.deepcopy(ports_dict),
+                # $ whoami
+                # mongodb
+                # $ id -u
+                # 101
+                # $ id -g
+                # 65534
+                # $ groups
+                # nogroup mongodb
                 **copy.deepcopy(volumes_dict),
             },
         },

@@ -73,10 +73,7 @@ def readme_feature(
                 The Deadline Installers are not part of the `OpenStudioLandscapes-Deadline` Feature.
                 You will have to download the installers manually before you can use this Feature.\
                 """),
-            image={
-                "Deadline": "https://docs.thinkboxsoftware.com/products/deadline/10.2/1_User%20Manual/_static/Product_Button_Deadline.png",
-                "test": "https://www.snakemd.io/en/latest/_static/icon.png",
-            }["Deadline"],
+            image="https://docs.thinkboxsoftware.com/products/deadline/10.2/1_User%20Manual/_static/Product_Button_Deadline.png",
             link="https://docs.thinkboxsoftware.com/products/deadline/10.2/1_User%20Manual/index.html",
         ).__str__()
     )
@@ -93,6 +90,16 @@ def readme_feature(
             free/open dependencies as possible (or dependencies I own - like
             [OpenStudioLandscapes-DagsterCodeLocation-ShotProcessor](https://github.com/michimussato/OpenStudioLandscapes-DagsterCodeLocation-ShotProcessor)).
             """))
+
+    doc.add_paragraph(
+        snakemd.Inline(
+            text=textwrap.dedent("""\
+                The Catch\
+                """),
+            image="https://www.provideocoalition.com/wp-content/uploads/InstallDeadline.jpg",
+            link="https://www.provideocoalition.com/after-effects-using-deadline-for-a-render-farm/",
+        ).__str__()
+    )
 
     doc.add_heading(
         text="Get Deadline",
