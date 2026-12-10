@@ -1064,6 +1064,8 @@ def write_dockerfile_client(
         # Multi Stage: Stage 3
         FROM base AS {image_name}
         
+        # did not make a difference:
+        # COPY --from=builder --chown=65534:65534 --chmod=777 "/opt/Thinkbox" "/opt/Thinkbox"
         COPY --from=builder "/opt/Thinkbox" "/opt/Thinkbox"
         
         # https://www.sidefx.com/faq/question/what-are-other-methods-to-tell-the-client-to-look-to-the-license-server/
